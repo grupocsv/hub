@@ -19,3 +19,6 @@ dist-cloudflare/
 cloudflare-assets-report.json
 docs/.vitepress/dist-*/
 cloudflare-overlay-report.json
+
+# site estático da Central de Compliance (scripts/build-compliance-site.py)
+_site-compliance/
