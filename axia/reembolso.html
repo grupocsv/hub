@@ -610,16 +610,21 @@ function guardarCpf(valor) {
   try { if (valor) localStorage.setItem(CPF_KEY, valor); } catch (e) {}
 }
 
-// Sessão do portal (hub-auth, portal axia): a leitura automática usa a sessão, sem chave no código.
+// Sessão do portal (hub-auth): a leitura automática usa a sessão, sem chave no código.
+// O hub-auth grava o portal "axia" com o nome "axiacare" (PORTAL_ALIASES); "axia" fica por segurança.
 function tokenDaSessao() {
-  const ler = (storage) => {
+  const ler = (storage, portal) => {
     try {
-      const token = storage.getItem('hub_auth_axia_token');
-      const expira = Date.parse(storage.getItem('hub_auth_axia_expires') || '');
+      const token = storage.getItem('hub_auth_' + portal + '_token');
+      const expira = Date.parse(storage.getItem('hub_auth_' + portal + '_expires') || '');
       return token && Number.isFinite(expira) && expira > Date.now() ? token : null;
     } catch (e) { return null; }
   };
-  return ler(localStorage) || ler(sessionStorage);
+  for (const portal of ['axiacare', 'axia']) {
+    const token = ler(localStorage, portal) || ler(sessionStorage, portal);
+    if (token) return token;
+  }
+  return null;
 }
 
 // Logo base64 (will be injected by build script)
