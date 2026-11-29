@@ -140,6 +140,8 @@
   textarea { resize: vertical; }
   .two-lines { min-height: 84px; max-height: 140px; }
   .hint { color: var(--ink-muted); font-size: 0.86rem; margin-top: 4px; }
+  .check-row { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; }
+  .check-row input[type="checkbox"] { width: auto; margin-top: 3px; padding: 0; }
 
   /* Sections Matriz / Texto */
   #secMatriz, #secTexto { display: contents; }
@@ -399,6 +401,13 @@
         <input id="fileName" placeholder="pMM-YY-EMPRESA.html (gerado automaticamente)">
         <p class="hint">Ex.: p03-26-HOSPITAL-VIDA-PLENA.html</p>
       </div>
+      <div class="col-6">
+        <label class="check-row" for="overwrite">
+          <input id="overwrite" type="checkbox">
+          <span>Substituir proposta já publicada com este nome</span>
+        </label>
+        <p class="hint">Só com a sessão do admin do Hub aberta neste navegador. Sem marcar, um nome já usado não é substituído.</p>
+      </div>
 
       <!-- Acoes -->
       <div class="col-12 bar">
@@ -579,6 +588,24 @@
     }
   });
 
+  // Sessão do Hub enviada ao csv-propostas (X-Auth-Token).
+  // Criar: sessão do portal AxiaCare (esta página) ou do admin do Hub.
+  // Substituir proposta publicada: só a sessão do admin do Hub.
+  function readHubSession(storage, portal) {
+    try {
+      const token = storage.getItem('hub_auth_' + portal + '_token');
+      const expires = Date.parse(storage.getItem('hub_auth_' + portal + '_expires') || '');
+      if (!token || !Number.isFinite(expires) || expires <= Date.now()) return null;
+      return token;
+    } catch (e) { return null; }
+  }
+  function portalToken() {
+    return readHubSession(localStorage, 'axiacare') || readHubSession(sessionStorage, 'axiacare');
+  }
+  function adminToken() {
+    return readHubSession(localStorage, 'admin');
+  }
+
   // Create proposal
   $('#btnSend').addEventListener('click', async () => {
     hideStatus();
@@ -588,6 +615,15 @@
       const data = buildJSON();
       const fileName = ($('#fileName').value || '').trim() || autoFileName(data.empresa);
       data.file_name = fileName;
+      const overwrite = $('#overwrite').checked;
+      if (overwrite) data.overwrite = true;
+
+      const token = overwrite ? adminToken() : (portalToken() || adminToken());
+      if (!token) {
+        throw new Error(overwrite
+          ? 'Para substituir uma proposta publicada, entre no admin do Hub neste navegador e tente de novo.'
+          : 'Sessão expirada. Entre novamente no portal AxiaCare.');
+      }
 
       $('#out').textContent = JSON.stringify(data, null, 2);
       showStatus('loading', 'Gerando proposta e hospedando...');
@@ -595,13 +631,22 @@
 
       const resp = await fetch('https://csv-propostas.guilherme-thom.workers.dev/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Auth-Token': token },
         body: JSON.stringify(data)
       });
 
-      const result = await resp.json();
+      let result = {};
+      try { result = await resp.json(); } catch (e) { result = {}; }
       $('#res').textContent = JSON.stringify(result, null, 2);
 
+      if (resp.status === 401) {
+        throw new Error(overwrite
+          ? 'A sessão do admin do Hub expirou. Entre novamente no admin e tente de novo.'
+          : 'Sessão expirada. Entre novamente no portal AxiaCare.');
+      }
+      if (resp.status === 409) {
+        throw new Error('Já existe uma proposta publicada com o nome ' + (result.file_name || fileName) + '. Altere o nome do arquivo ou marque Substituir (exige a sessão do admin do Hub).');
+      }
       if (!resp.ok) throw new Error(result.error || 'Falha no servidor');
 
       // Show result
@@ -609,7 +654,7 @@
       $('#resultLink').textContent = url;
       $('#resultLink').href = url;
       $('#resultPanel').classList.add('visible');
-      showStatus('success', 'Proposta criada com sucesso. E-mail enviado.');
+      showStatus('success', result.overwritten ? 'Proposta substituída com sucesso. E-mail enviado.' : 'Proposta criada com sucesso. E-mail enviado.');
 
     } catch (e) {
       showStatus('error', 'Erro: ' + e.message);
