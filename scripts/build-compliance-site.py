@@ -62,6 +62,13 @@ DEFAULT_OUT = "_site-compliance"
 
 SITE_ORIGIN = "https://compliance.grupocsv.com"
 HUB_HOST = "hub.grupocsv.com"
+
+# Menções em texto corrido (cláusulas e modelos de e-mail) que viram o endereço novo.
+TEXT_REPLACEMENTS = (
+    ("https://hub.grupocsv.com/autorizacao-parceria", "https://compliance.grupocsv.com/autorizacao-parceria"),
+    ("hub.grupocsv.com/privacidade", "compliance.grupocsv.com/privacidade"),
+    ("hub.grupocsv.com/compliance", "compliance.grupocsv.com"),
+)
 SITE_HOST = "compliance.grupocsv.com"
 
 FAVICONS_SRC = Path("docs/public/favicons")
@@ -328,6 +335,24 @@ def build(repo_root: Path, out_dir: Path) -> dict:
             target.write_text(new, encoding="utf-8")
         if rw.og_fallbacks:
             og_fallbacks[rel.as_posix()] = rw.og_fallbacks
+    # Textos que citam endereços do Hub e passam a valer no endereço novo.
+    text_fixes: list[str] = []
+    for rel in pages:
+        target = out_dir / rel
+        text = target.read_text(encoding="utf-8")
+        new = text
+        for old, repl in TEXT_REPLACEMENTS:
+            new = new.replace(old, repl)
+        if rel.as_posix() == "index.html":
+            new = new.replace(
+                '<a href="/" target="_self" class="hub-back-btn" title="Voltar ao Hub CSV">',
+                '<a href="https://grupocsv.com" target="_self" class="hub-back-btn" title="Ir para o site do Grupo CSV">',
+            )
+            new = re.sub(r'(class="hub-back-btn" title="Ir para o site do Grupo CSV">(?:<svg.*?</svg>)?)Hub CSV</a>',
+                         r'\1Grupo CSV</a>', new, count=1, flags=re.S)
+        if new != text:
+            target.write_text(new, encoding="utf-8")
+            text_fixes.append(rel.as_posix())
     for css in sorted(out_dir.rglob("*.css")):
         text = css.read_text(encoding="utf-8")
         new = CSS_URL_RE.sub(lambda m: "url(" + m.group("q") + rewrite_url(m.group("val")) + m.group("q") + ")", text)
@@ -341,6 +366,7 @@ def build(repo_root: Path, out_dir: Path) -> dict:
         "hub_files": hub_files,
         "missing_sources": missing_sources,
         "og_fallbacks": og_fallbacks,
+        "text_fixes": text_fixes,
     }
 
 

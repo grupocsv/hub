@@ -235,3 +235,17 @@ class RedirectsFileTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TextReplacementsTest(unittest.TestCase):
+    def test_no_hub_mentions_left_in_real_site(self):
+        import tempfile
+        repo = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            report = mod.build(repo, out)
+            for page in report["pages"]:
+                text = (out / page).read_text(encoding="utf-8")
+                self.assertNotIn("hub.grupocsv.com", text, page)
+            index = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="https://grupocsv.com"', index)
