@@ -1,0 +1,9 @@
+# Redirecionamentos do Hub (hub.grupocsv.com) para o site próprio da
+# Central de Compliance. Formato: [origem] [destino] [código], uma regra por
+# linha; ":splat" repete o trecho casado por "*".
+#
+# Não está ligado a nenhum deploy. Aplicar somente depois que
+# compliance.grupocsv.com estiver no ar (ver scripts/build-compliance-site.py).
+/compliance https://compliance.grupocsv.com/ 301
+/compliance/ https://compliance.grupocsv.com/ 301
+/compliance/* https://compliance.grupocsv.com/:splat 301

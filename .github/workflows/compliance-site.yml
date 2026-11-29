@@ -1,0 +1,49 @@
+name: Site de compliance (compliance.grupocsv.com)
+
+# Gera e valida o site estático próprio da Central de Compliance.
+# Não publica nada: o deploy para compliance.grupocsv.com é feito à parte.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "compliance/**"
+      - "scripts/build-compliance-site.py"
+      - "tests/compliance/**"
+      - ".github/workflows/compliance-site.yml"
+      - "cloudflare/compliance-redirects"
+      - "assets/visual-identity/**"
+      - "docs/public/favicons/**"
+      - "docs/public/og/og_compliance.png"
+  push:
+    branches: [main]
+    paths:
+      - "compliance/**"
+      - "scripts/build-compliance-site.py"
+      - "tests/compliance/**"
+      - ".github/workflows/compliance-site.yml"
+      - "cloudflare/compliance-redirects"
+      - "assets/visual-identity/**"
+      - "docs/public/favicons/**"
+      - "docs/public/og/og_compliance.png"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test compliance site build
+        run: python3 -m unittest discover -s tests/compliance -p 'test_*.py' -v
+
+      - name: Check compliance site references
+        run: python3 scripts/build-compliance-site.py --check
