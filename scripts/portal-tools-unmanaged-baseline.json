@@ -4,7 +4,7 @@
   "integrityAuthority": "Git e revisão obrigatória são a âncora de autoridade; manifestSha256 é apenas checksum de integridade.",
   "portals": {
     "unimed": {
-      "sourceSha256": "a04d1cca1f598f821aa359aacb072cc1b907fa537e990c05290c855dbdd80ed0",
+      "sourceSha256": "1b07adf0b1e4e0bfd10d7cf43731e84c0e62a8e4d524553d020097b4d983a28f",
       "unmanagedOutput": {
         "portal": "unimed",
         "generatedAt": "2026-09-28T09:45:25.784229+00:00",
@@ -152,5 +152,5 @@
       "unmanagedOutputSha256": "ddbf0873cefa3926ad29d88d76c94267079762f9cef81ea790762af6fc74b725"
     }
   },
-  "manifestSha256": "773a2cd3f71f1ec6eec4e3cc856adb1f2c8feda17e5dd52cc752387300873eb7"
+  "manifestSha256": "7cde9f68539af9f42e8ebf44d3d8321e43fdb0e1078ecb939eae58e57a974575"
 }
