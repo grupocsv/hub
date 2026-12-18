@@ -31,6 +31,7 @@
 > 
 > | Edição | Período | Status |
 > |--------|---------|--------|
+> | [S50/2026](edicoes/2026/S50/signal.md) | 7 a 11 de dezembro | Publicado |
 > | [S48/2026](edicoes/2026/S48/signal.md) | 20 a 27 de novembro | Publicado |
 > | [S47/2026](edicoes/2026/S47/signal.md) | 13 a 20 de novembro | Publicado |
 > | [S46/2026](edicoes/2026/S46/signal.md) | 6 a 13 de novembro | Publicado |
