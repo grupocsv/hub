@@ -672,6 +672,7 @@ Copiar página
 <div class="resource-grid">
 <a class="resource-btn" href="/_infra/csv-core/definition">Definições Canônicas</a>
 <a class="resource-btn" href="/_infra/csv-core/founder">Perfil do Fundador</a>
+<a class="resource-btn" href="/_infra/linhas-editoriais-grupo-csv">Linhas Editoriais do Grupo CSV</a>
 </div>
 
 <div class="empresa-block" style="border-top: none; margin-top: 16px; padding-top: 0;"><div class="empresa-header"><img src="https://assets.grupocsv.com/logos/axiacare/horizontal-positivo.svg" alt="AxiaCare" class="theme-logo--light"><img src="https://assets.grupocsv.com/logos/axiacare/horizontal-negativo.svg" alt="AxiaCare" class="theme-logo--dark"><h4>AxiaCare® — Consultoria e Governança Clínica</h4></div><div class="resource-grid"><a class="resource-btn axia" href="/_infra/axiacare/mandate">Mandato AxiaCare</a></div></div>
