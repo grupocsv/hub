@@ -118,6 +118,7 @@ export default defineConfig({
               text: '2026',
               collapsed: false,
               items: [
+              { text: 'S51 — 14–18 Dez', link: '/signal/edicoes/2026/S51/' },
               { text: 'S50 — 7–11 Dez', link: '/signal/edicoes/2026/S50/' },
               { text: 'S48 — 20–27 Nov', link: '/signal/edicoes/2026/S48/' },
               { text: 'S47 — 13–20 Nov', link: '/signal/edicoes/2026/S47/' },

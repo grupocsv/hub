@@ -72,6 +72,7 @@ O objetivo é fornecer à alta gestão uma visão panorâmica, curada e de alta 
 
 | Edição | Período | Fatos | Status |
 |--------|---------|-------|--------|
+| [S51/2026](edicoes/2026/S51/) | 14 a 18 de dezembro | 7 | Publicado |
 | [S50/2026](edicoes/2026/S50/) | 7 a 11 de dezembro | 7 | Publicado |
 | [S48/2026](edicoes/2026/S48/) | 20 a 27 de novembro | 6 | Publicado |
 | [S47/2026](edicoes/2026/S47/) | 13 a 20 de novembro | 5 | Publicado |
